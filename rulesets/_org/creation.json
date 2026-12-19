@@ -1,0 +1,25 @@
+{
+  "name": "Creation",
+  "target": "repository",
+  "enforcement": "active",
+  "conditions": {
+    "repository_name": {
+      "exclude": [],
+      "include": [
+        "~ALL"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "repository_delete"
+    },
+    {
+      "type": "repository_transfer"
+    },
+    {
+      "type": "repository_create"
+    }
+  ],
+  "bypass_actors": []
+}
