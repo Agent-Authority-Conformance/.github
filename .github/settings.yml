@@ -1,0 +1,31 @@
+# Read by the Settings app (https://github.com/repository-settings/app).
+#
+# This file does two jobs:
+#   - it is the settings for this repository, and
+#   - it is the base that every other repository in the organization inherits,
+#     either by having `_extends: .github` in its own .github/settings.yml or,
+#     for a repository created without one, by default.
+#
+# The app applies settings to a repository when that repository is created or
+# when .github/settings.yml changes on its default branch. A change made here
+# therefore reaches this repository at once, and reaches another repository
+# the next time its own settings file changes.
+#
+# Only the security settings are managed. Access is managed by CLOWarden from
+# the governance repository, so there is deliberately no collaborators or teams
+# section: the app would treat such a section as the complete list. For the
+# same reason nothing specific to one repository (name, description, topics,
+# default branch) belongs here.
+repository:
+  # Dependabot alerts.
+  enable_vulnerability_alerts: true
+
+  # Dependabot security updates. Security groups in a repository's
+  # dependabot.yml only produce pull requests while this is on.
+  enable_automated_security_fixes: true
+
+  security_and_analysis:
+    secret_scanning:
+      status: enabled
+    secret_scanning_push_protection:
+      status: enabled
